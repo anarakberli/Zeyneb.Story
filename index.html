@@ -25,7 +25,9 @@
   // The app itself runs on Google Apps Script. This page only shows it full screen with our own icon.
   // The PIN is never stored here: it comes from the home-screen link (?k=...).
   var APP = 'https://script.google.com/macros/s/AKfycbztZfZbdP2IgkgxtjLT10P9XbX3n1lvCA9xwkLsk8xorG-YFrBYCGMvcbyR5P2OYO8/exec';
+  // remember the PIN from the first opening, because iPhone may start the home-screen app without the ?k= part
   var k = new URLSearchParams(location.search).get('k');
+  try { if (k) localStorage.setItem('cd_k', k); else k = localStorage.getItem('cd_k'); } catch (e) {}
   var f = document.createElement('iframe');
   f.src = APP + (k ? '?k=' + encodeURIComponent(k) : '');
   f.allow = 'clipboard-write';
